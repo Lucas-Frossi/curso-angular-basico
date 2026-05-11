@@ -1,0 +1,17 @@
+<h1 [ngStyle]="{'color': condicao ? 'green' : 'red'}">
+    Aprendendo a diretiva ngStyle
+</h1>
+
+<ul>
+    @for (item of lista; track $index) {
+    <li [ngStyle]="{'color': item === 'Aprovado' ? 'green' : 'red'}">
+        {{ item }}
+    </li>
+    }
+</ul>
+
+<ul>
+    @for (item of lista; track $index) {
+    <li [ngClass]="item === 'Aprovado' ? 'fonteVerde' : 'fonteVermelha'">{{item}}</li>
+    }
+</ul>

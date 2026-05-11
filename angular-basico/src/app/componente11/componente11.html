@@ -1,0 +1,25 @@
+<p>{{nome | uppercase}}</p>
+<p>{{nome | lowercase}}</p>
+<p>{{obj | json}}</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Nota 01</th>
+            <th>Nota 01</th>
+            <th>Média</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @for (item of alunos; track $index) {
+        <tr>
+            <td>{{item.nome}}</td>
+            <td>{{item.nota01}}</td>
+            <td>{{item.nota02}}</td>
+            <td>{{item | media}}</td>
+        </tr>
+        }
+    </tbody>
+</table>
