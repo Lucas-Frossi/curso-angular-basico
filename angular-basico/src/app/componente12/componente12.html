@@ -1,12 +1,15 @@
 <!-- FORMULÁRIO -->
-<form>
-    <input type="text" class="form-control" readonly >
-    <input type="text"   class="form-control" placeholder="Nome">
-    <input type="number" class="form-control" placeholder="Valor">
+<form [formGroup]="formulario">
+    <input type="text" class="form-control" formControlName="id" readonly>
+    <input type="text" class="form-control" formControlName="nome" placeholder="Nome">
+    <input type="number" class="form-control" formControlName="valor" placeholder="Valor">
 
-    <input type="button" class="btn btn-primary" value="Cadastrar"> 
-    <input type="button" class="btn btn-primary" value="Alterar"> 
-    <input type="button" class="btn btn-primary" value="Remover"> 
+    @if (btnCadastrar) {
+    <input type="button" class="btn btn-primary" value="Cadastrar" (click)="cadastrar()">
+    } @else if (!btnCadastrar) {
+    <input type="button" class="btn btn-primary" value="Alterar" (click)="alterar()">
+    <input type="button" class="btn btn-primary" value="Remover" (click)="remover()">
+    }
 </form>
 
 <!-- TABELA -->
@@ -21,13 +24,18 @@
     </thead>
 
     <tbody>
-        @for (item of vetor; track $index) {
+        @for (item of (vetor$ | async); track item.id) {
         <tr>
-            <td>{{$index + 1}}</td>
+            <td>{{item.id}}</td>
             <td>{{item.nome}}</td>
             <td>{{item.valor}}</td>
-            <td><button class="btn btn-primary">Selecionar</button></td>
+
+            <td>
+                <button class="btn btn-primary" (click)="selecionarProduto(item)">
+                    Selecionar
+                </button>
+            </td>
         </tr>
-    }
+        }
     </tbody>
 </table>

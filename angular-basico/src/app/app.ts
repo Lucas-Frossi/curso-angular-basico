@@ -12,6 +12,10 @@ import { Componente09 } from "./componente09/componente09";
 import { Componente10 } from './componente10/componente10';
 import { Componente11 } from './componente11/componente11';
 import { Componente12 } from './componente12/componente12';
+import { Componente13 } from './componente13/componente13';
+import { Componente14 } from './componente14/componente14';
+import { Componente15 } from './componente15/componente15';
+import { Componente16 } from './componente16/componente16';
 
 @Component({
   selector: 'app-root',
@@ -28,7 +32,11 @@ import { Componente12 } from './componente12/componente12';
     Componente09,
     Componente10,
     Componente11,
-    Componente12
+    Componente12,
+    Componente13,
+    Componente14,
+    Componente15,
+    Componente16
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'
